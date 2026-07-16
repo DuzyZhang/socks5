@@ -39,7 +39,7 @@ import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 
 public class Socks5Service extends Service {
-	private native void Socks5StartService(String config_path);
+	private native void Socks5StartService(String config_path, long network_handle);
 	private static native void Socks5StopService();
 
 	public static final String ACTION_START = "hev.socks5.START";
@@ -170,7 +170,7 @@ public class Socks5Service extends Service {
 			return;
 		}
 
-		Socks5StartService(confFile.getAbsolutePath());
+		Socks5StartService(confFile.getAbsolutePath(), network.getNetworkHandle());
 		prefs.setEnable(true);
 		started = true;
 
